@@ -18,24 +18,50 @@ header {
     padding: 10px 20px;
     font-size: 10pt;
     text-decoration: none;
+    border-radius: 15px;
 }
 
 nav ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    text-align: center;
+    list-style: none;
+    display: flex;
 }
 
 nav ul li {
-    display: inline;
-    margin-right: 30px;
+    margin-left: 1.5rem;
+    position: relative;
 }
 
 nav ul li a {
     color: #fff;
     text-decoration: none;
     font-weight: bold;
+    position: relative;
+    padding: 0.5rem 0;
+    display: inline-block;
+    transition: color 0.3s, transform 0.3s;
+}
+
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: bottom right;
+}
+
+nav ul li a:hover {
+    color: #ffe600;
+    transform: scale(1.1);
+}
+
+nav ul li a:hover::before {
+    transform: scaleX(1);
+    transform-origin: bottom left;
 }
 
 .header-logo {
@@ -98,12 +124,13 @@ main {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     display: flex;
+    height: 360px;
 }
 
 .news-image {
     width: 40%;
     object-fit: cover;
-    height: 450px;
+    height: auto;
 }
 
 .news-content {

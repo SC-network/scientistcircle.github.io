@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" href="logo.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCNetwork - Dokumentasi</title>
+    <title>SCNetwork - Gallery</title>
     <script src="theme.js"></script>   
     <style>
         body {
@@ -14,15 +14,19 @@
             background-color: #f1f5f9;
             color: #333;
             overflow-x: hidden;
+            min-height: 100vh;
+            flex-direction: column;
+            display: flex;
         }
 
         header {
-            background-color: #0a9396;
+            background: linear-gradient(135deg, #007bff, #00d2ff);
             padding: 20px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
         }
 
         .logo {
@@ -48,16 +52,47 @@
             margin: 0;
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            margin-left: 20px;
-            transition: color 0.3s ease;
+                nav ul {
+            list-style: none;
+            display: flex;
         }
 
-        nav a:hover {
-            color: #94d2bd;
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            padding: 0.5rem 0;
+            display: inline-block;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+            transform-origin: bottom right;
+        }
+
+        nav ul li a:hover {
+            color: #ffe600;
+            transform: scale(1.1);
+        }
+
+        nav ul li a:hover::before {
+            transform: scaleX(1);
+            transform-origin: bottom left;
         }
 
         .container {
@@ -75,6 +110,7 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
+            flex: 1;
         }
 
         .media-item {
@@ -83,16 +119,16 @@
         }
 
         .media-item:hover {
-            transform: scale(1.02);
+            transform: scale(1.05);
         }
 
         .media-item img,
         .media-item video {
-            width: 320px;
-            height: 200px;
+            width: 340px;
+            height: 250px;
             object-fit: cover;
             border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.678);
         }
 
         .media-item p {
@@ -105,10 +141,12 @@
             background-color: #0a9396;
             color: white;
             text-align: center;
-            padding: 20px;
-            margin-top: 20px;
+            padding: 24px;
             font-size: 14px;
-            margin-right: -20px;
+            margin-right: -40px;
+            margin-left: -40px;
+            margin-bottom: -60px;
+            align-items: center;
         }
 
         .section-title {
@@ -144,43 +182,37 @@
         </a>
     </div>
     <nav>
-        <a href="index.html">Beranda</a>
-        <a href="sclab.html">SC-Labs</a>
-        <a href="about.html">About</a>
-        <a href="berita.html">ScNews</a>
+        <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="sclab.html">SC-Labs</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="berita.html">ScNews</a></li>
         <button class="theme-toggle" type="button" aria-label="Ubah ke tema gelap" aria-pressed="false">🌙</button>
+        </ul>
     </nav>
 </header>
 
 <div class="container">
-    <h1>Dokumentasi Kegiatan SC</h1>
+    <h1>Album Dokumentasi Kegiatan SC</h1>
 
     <div class="media">
         <div class="media-item">
-            <img src="contoh-dokum.jpg" alt="Foto 1">
-            <p>KEGIATAN 1</p>
+            <a href="doc-ngajar.html">
+            <img src="ngajar-5.jpg" alt="Foto 1">
+            </a>
+            <p>STUDENT RESEARCH</p>
         </div>
         <div class="media-item">
+            <a href="dok-workshop.html">
             <img src="si4.jpg" alt="Foto 2">
+            </a>
             <p>WORKSHOP ESPA & SC</p>
         </div>
         <div class="media-item">
-            <a href="index.html" style="text-decoration: none;">
+            <a href="doc-LCC.html" style="text-decoration: none;">
             <img src="si3.jpg" alt="Foto 1">
             <p>LOMBA CERDAS CERMAT PAHLAWAN</p>
             </a>
-        </div>
-        <div class="media-item">
-            <img src="20240125_204551.jpg" alt="Foto 1">
-            <p>KEGIATAN 4</p>
-        </div>
-        <div class="media-item">
-            <img src="ppsc.jpg" alt="Foto 1">
-            <p>KEGIATAN 5<SCript></SCript></p>
-        </div>
-        <div class="media-item">
-            <img src="ketu.jpg" alt="Foto 3">
-            <p>KEGIATAN 6</p>
         </div>
     </div>      
 

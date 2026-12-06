@@ -1,0 +1,258 @@
+/* kegiatan.css
+   Dipakai bersama oleh kegiatan.html (halaman hub daftar kegiatan) dan setiap
+   halaman detail kegiatan (dok-*.html), supaya tampilannya konsisten dan
+   tidak perlu menyalin CSS yang sama di setiap file.
+
+   Halaman ini TERPISAH dari dokumentasi.html (Gallery) — dokumentasi.html
+   tidak memakai stylesheet ini dan tidak diubah sama sekali.
+*/
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f5f9;
+    color: #333;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: #0a9396;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: rotate(360deg);
+    transition-timing-function: linear;
+}
+
+.logo h2 {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #94d2bd;
+}
+
+.container {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+h1 {
+    color: #005f73;
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.intro {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.intro a {
+    color: #0a9396;
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #0a9396;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #005f73;
+}
+
+.section-title {
+    color: #005f73;
+}
+
+/* ---- Galeri foto/video (dipakai di setiap halaman detail kegiatan) ---- */
+.media {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.media-item {
+    margin: 20px;
+    transition: transform 0.3s ease;
+    width: 250px;
+    align-items: center;
+    display: flex;
+}
+
+.media-item:hover {
+    transform: scale(1.05);
+}
+
+.media-item img,
+.media-item video {
+    width: 100%;
+    height: 100%; /* Tinggi otomatis menyesuaikan proporsi asli foto */
+    display: block;
+    object-fit: contain;
+    background: #e2e8ee;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    position: auto;
+    object-fit:cover;  /* Kunci utama agar foto penuh & proporsional */
+    object-position: auto;
+}
+
+/* ---- Grid kartu kegiatan (dipakai di kegiatan.html, halaman hub) ---- */
+.kegiatan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.kegiatan-card {
+    display: block;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kegiatan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+.kegiatan-cover {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    background: #e2e8ee;
+    display: block;
+}
+
+.kegiatan-body {
+    padding: 18px 20px 20px;
+}
+
+.kegiatan-body h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: #005f73;
+}
+
+.kegiatan-date {
+    display: block;
+    font-size: 13px;
+    color: #0a9396;
+    margin-bottom: 10px;
+}
+
+.kegiatan-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0a9396;
+}
+
+/* Kartu kegiatan yang dokumentasinya belum ada (foto/video belum diunggah) */
+.kegiatan-card.menyusul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    text-align: center;
+    background: #f8fafc;
+    border: 2px dashed #c3d0d9;
+    box-shadow: none;
+    padding: 20px;
+    cursor: default;
+}
+
+.kegiatan-card.menyusul:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.kegiatan-card.menyusul .kegiatan-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.kegiatan-card.menyusul h3 {
+    color: #64748b;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.kegiatan-card.menyusul .kegiatan-date {
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+footer {
+    background-color: #0a9396;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .media-item img,
+    .media-item video {
+        width: 100%;
+        height: auto;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .kegiatan-grid {
+        grid-template-columns: 1fr;
+    }
+}
