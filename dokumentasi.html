@@ -52,7 +52,7 @@
             margin: 0;
         }
 
-                nav ul {
+        nav ul {
             list-style: none;
             display: flex;
         }
@@ -98,6 +98,7 @@
         .container {
             padding: 60px 40px;
             text-align: center;
+            flex: 1;
         }
 
         h1 {
@@ -110,7 +111,6 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
-            flex: 1;
         }
 
         .media-item {
@@ -125,16 +125,16 @@
 
         .media-item img,
         .media-item video {
-            width: 360px;
+            width: 340px;
             height: auto;
-            object-fit: cover;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.678);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
 
         .media-item p {
             font-size: 16px;
-            margin-top: 10px;
+            font-weight: 600;
+            margin-top: 12px;
             color: #333;
         }
 
@@ -144,9 +144,6 @@
             text-align: center;
             padding: 24px;
             font-size: 14px;
-            margin-right: -40px;
-            margin-left: -40px;
-            margin-bottom: -120px;
             align-items: center;
         }
 
@@ -198,24 +195,25 @@
 
     <div class="media">
         <div class="media-item">
-            <a href="doc-ngajar.html">
-            <img src="kir thumbnail.jpg" alt="Foto 1">
-            </a>
+            <a href="doc-ngajar.html" style="text-decoration: none;">
+            <img src="kir thumnail.jpg" alt="Student Research">
             <p>STUDENT RESEARCH</p>
+            </a>
         </div>
         <div class="media-item">
-            <a href="dok-workshop.html">
-            <img src="workshop thumbnail.jpg" alt="Foto 2">
-            </a>
+            <a href="dok-workshop.html" style="text-decoration: none;">
+            <img src="workshop thumnail.jpg" alt="Workshop ESPA & SC">
             <p>WORKSHOP ESPA & SC</p>
+            </a>
         </div>
         <div class="media-item">
             <a href="doc-LCC.html" style="text-decoration: none;">
-            <img src="lcc thumbnail.jpg" alt="Foto 1">
+            <img src="lcc thumbnail.jpg" alt="Lomba Cerdas Cermat Pahlawan">
             <p>LOMBA CERDAS CERMAT PAHLAWAN</p>
             </a>
         </div>
-    </div>      
+    </div>
+</div>
 
 <footer>
     &copy; 2026 Scientist Circle. Semua Hak Dilindungi.
