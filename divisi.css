@@ -1,0 +1,366 @@
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    line-height: 1.65;
+    color: #2f3742;
+    background-color: #eef1f4;
+    overflow-x: hidden;
+}
+
+/* Header & Navigasi */
+header {
+    background: linear-gradient(135deg, #007bff, #00d2ff);
+    color: #fff;
+    padding: 15px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 46px;
+    height: 46px;
+    margin-right: 12px;
+    transition: transform 0.35s ease;
+}
+
+.logo img:hover {
+    transform: rotate(360deg);
+}
+
+.logo h2 {
+    color: #fff;
+    font-size: 21px;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 1.4rem;
+    position: relative;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    padding: 0.4rem 0;
+    display: inline-block;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    transform-origin: bottom right;
+}
+
+nav ul li a:hover {
+    color: #ffe600;
+    transform: scale(1.05);
+}
+
+nav ul li a:hover::before {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Layout Kertas Editorial Sederhana */
+.sheet-wrap {
+    max-width: 820px;
+    margin: 30px auto;
+    padding: 2.2rem 2.4rem;
+    background: #ffffff;
+    border: 1px solid #dfe5ec;
+    border-radius: 10px;
+}
+
+.top-bar {
+    margin-bottom: 1.4rem;
+}
+
+.back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #3b6998;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #1f456e;
+    border-bottom-color: #1f456e;
+}
+
+.page-head {
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #e6ebf0;
+}
+
+.page-head h1 {
+    font-size: 1.7rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.page-head p {
+    font-size: 0.95rem;
+    color: #526071;
+    max-width: 660px;
+}
+
+/* Blok Koordinator (Baris Ringkas) */
+.lead-block {
+    margin-bottom: 2rem;
+}
+
+.group-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.75rem;
+}
+
+.lead-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.lead-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lead-role {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.lead-name {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* Daftar Anggota Bentuk Baris List Bersih */
+.roster-list {
+    list-style: none;
+    border-top: 1px solid #e6ebf0;
+}
+
+.roster-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0.5rem;
+    border-bottom: 1px solid #e6ebf0;
+    transition: background-color 0.2s ease;
+}
+
+.roster-row:hover {
+    background-color: #f9fbfd;
+}
+
+.roster-left {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.roster-num {
+    font-size: 0.82rem;
+    color: #7c8b9c;
+    min-width: 72px;
+}
+
+.roster-name {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #24303f;
+}
+
+.ig-handle {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #2b6cb0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ig-handle:hover {
+    text-decoration: underline;
+    color: #1a4971;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+}
+
+/* Responsif */
+@media (max-width: 680px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 0 0.6rem;
+    }
+
+    .sheet-wrap {
+        margin: 16px 12px;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .roster-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        padding: 0.85rem 0.25rem;
+    }
+
+    .roster-num {
+        min-width: auto;
+    }
+}
+
+/* Tema Gelap */
+html.dark-mode body {
+    background-color: #121212;
+    color: #e2e8f0;
+}
+
+html.dark-mode header {
+    background: linear-gradient(135deg, #1f2a38, #2d3e50);
+}
+
+html.dark-mode .sheet-wrap {
+    background-color: #1c1c1c;
+    border-color: #2e2e2e;
+}
+
+html.dark-mode .back-link {
+    color: #8ab4f8;
+}
+
+html.dark-mode .back-link:hover {
+    color: #aecbfa;
+    border-bottom-color: #aecbfa;
+}
+
+html.dark-mode .page-head {
+    border-bottom-color: #2e2e2e;
+}
+
+html.dark-mode .page-head h1 {
+    color: #f1f5f9;
+}
+
+html.dark-mode .page-head p {
+    color: #a8b3c2;
+}
+
+html.dark-mode .group-title {
+    color: #94a3b8;
+}
+
+html.dark-mode .lead-row {
+    background-color: #242424;
+    border-color: #333333;
+}
+
+html.dark-mode .lead-role {
+    color: #94a3b8;
+}
+
+html.dark-mode .lead-name {
+    color: #f1f5f9;
+}
+
+html.dark-mode .roster-list,
+html.dark-mode .roster-row {
+    border-color: #2c2c2c;
+}
+
+html.dark-mode .roster-row:hover {
+    background-color: #232323;
+}
+
+html.dark-mode .roster-num {
+    color: #8b9bb0;
+}
+
+html.dark-mode .roster-name {
+    color: #e2e8f0;
+}
+
+html.dark-mode .ig-handle {
+    color: #7cc0ff;
+}
+
+html.dark-mode .ig-handle:hover {
+    color: #a8d5ff;
+}
+
+html.dark-mode footer {
+    background-color: #1a1a1a;
+    color: #b5b5b5;
+}
