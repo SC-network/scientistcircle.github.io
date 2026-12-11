@@ -74,7 +74,7 @@ body {
     color: #333;
     background: #f4f4f4;
     transition: background-color 0.3s, color 0.3s;
-    font-size: 14px; /* Ukuran font dasar untuk seluruh teks */
+    font-size: 14px;
 }
 
 
@@ -96,8 +96,7 @@ header .container {
 }
 
 .logo {
-    
-    height: 60px; /* Sesuaikan dengan ukuran logo Anda */
+    height: 60px;
     margin-right: 1rem;
 }
 
@@ -150,7 +149,6 @@ nav ul li a:hover::before {
 }
 
 .hero {
-    /* Latar gradient biru; partikel atom digambar di atasnya oleh atom-bg.js */
     background-image: linear-gradient(160deg, #052a63 0%, #0b5bd3 50%, #00a8e8 100%);
     background-size: 160% 160%;
     background-position: 0% 50%;
@@ -159,7 +157,7 @@ nav ul li a:hover::before {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    color: #fff; /* Warna teks putih untuk kontras */
+    color: #fff;
     padding: 4rem 2rem;
     display: flex;
     justify-content: center;
@@ -169,13 +167,11 @@ nav ul li a:hover::before {
 }
 
 
-/* Pergeseran warna gradient yang sangat pelan */
 @keyframes heroShift {
     from { background-position: 0% 50%; }
     to   { background-position: 100% 50%; }
 }
 
-/* Canvas partikel atom: berada di belakang teks */
 .atom-canvas {
     position: absolute;
     top: 0;
@@ -192,7 +188,6 @@ nav ul li a:hover::before {
     opacity: 1;
 }
 
-/* Bayangan lembut di tengah supaya teks tetap mudah dibaca */
 .hero::before {
     content: "";
     position: absolute;
@@ -251,7 +246,7 @@ nav ul li a:hover::before {
     font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-weight: 500;
     line-height: 1.5;
-    font-size: 17pt; /* Ukuran font untuk isi */
+    font-size: 17pt;
     text-shadow: 2px 2px 5px rgb(98, 222, 238);
 }
 
@@ -298,7 +293,7 @@ nav ul li a:hover::before {
 
 .card p {
     color: #666;
-    font-size: 14px; /* Ukuran font untuk isi card */
+    font-size: 14px;
 }
 
 .vision-mission {
@@ -326,13 +321,6 @@ nav ul li a:hover::before {
     padding: 2rem;
     width: 45%;
     margin: 1rem;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-
-.vision:hover, .mission:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
 
 .vision h3, .mission h3 {
@@ -341,7 +329,7 @@ nav ul li a:hover::before {
 
 .vision p, .mission ul {
     line-height: 1.6;
-    font-size: 14px; /* Ukuran font untuk isi vision dan mission */
+    font-size: 14px;
 }
 
 .mission ul {
@@ -373,13 +361,6 @@ nav ul li a:hover::before {
     padding: 2rem;
     width: 45%;
     margin: 1rem;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-
-.program-item:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
 
 .program-item h3 {
@@ -396,18 +377,29 @@ nav ul li a:hover::before {
 }
 
 .division {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     text-align: center;
-    width: 20%;
+    flex: 1 1 230px;
+    max-width: 280px;
     margin: 1rem;
     background-color: #fff;
     padding: 1.5rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    will-change: transform, box-shadow;
+    transition:
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.3s ease,
+        color 0.3s ease;
 }
 
 .division img {
     max-width: 200px;
+    width: 100%;
+    align-self: center;
     margin-bottom: 1rem;
 }
 
@@ -428,13 +420,72 @@ nav ul li a:hover::before {
     color: #666;
 }
 
-.division:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-
+.division:hover,
+.division:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
 }
+
+/* Tombol "Jelajahi" tiap kartu divisi -> halaman divisi masing-masing.
+   Di perangkat dengan mouse/trackpad: tersembunyi, muncul saat kartu di-hover/fokus.
+   Di perangkat sentuh (tidak ada hover sungguhan): selalu tampil, supaya tetap bisa disentuh. */
+.division-link {
+    display: inline-block;
+    align-self: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    padding-bottom: 0.55rem;
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.division-link:hover,
+.division-link:focus-visible {
+    background-color: #0062cc;
+}
+
+.division-link:focus-visible {
+    outline: 2px solid #0062cc;
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .division-link {
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition:
+            opacity 0.3s ease,
+            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+            background-color 0.25s ease;
+    }
+
+    .division:hover .division-link,
+    .division:focus-within .division-link {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+html.dark-mode .division-link {
+    background-color: #3391ff;
+    color: #0a0a0a;
+}
+
+html.dark-mode .division-link:hover,
+html.dark-mode .division-link:focus-visible {
+    background-color: #5caaff;
+}
+
 footer {
-    background-color: #a8a8a8; /* Warna latar belakang footer */
+    background-color: #a8a8a8;
     padding: 20px 0;
     text-align: center;
 }
@@ -448,7 +499,7 @@ footer {
 .footer-content p {
     margin: 0;
     font-size: 14px;
-    color: #333; /* Warna teks copyright */
+    color: #333;
 }
 
 .social-media {
@@ -464,13 +515,13 @@ footer {
 }
 
 .social-icon img {
-    width: 30px; /* Ukuran ikon media sosial */
+    width: 30px;
     height: auto;
     transition: transform 0.3s ease;
 }
 
 .social-icon img:hover {
-    transform: scale(1.1); /* Efek zoom saat hover */
+    transform: scale(1.1);
 }
 
 .theme-toggle {
@@ -485,8 +536,6 @@ footer {
 
 /* =========================================================
    TEMA GELAP
-   Class "dark-mode" dipasang di <html> oleh script.js,
-   jadi semua selector memakai prefix "html.dark-mode".
    ========================================================= */
 html {
     color-scheme: light;
@@ -503,7 +552,6 @@ body,
 .program-kerja,
 .program-item,
 .divisions,
-.division,
 .div-h2,
 .card,
 footer,
@@ -557,6 +605,11 @@ html.dark-mode .div-h2 {
 html.dark-mode .division {
     background-color: #262626;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .division:hover,
+html.dark-mode .division:focus-within {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
 }
 
 html.dark-mode footer {
