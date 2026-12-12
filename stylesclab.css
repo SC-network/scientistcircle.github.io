@@ -203,11 +203,12 @@ nav ul li a:hover::before {
     margin-right: 15px;
     margin-left: 15px;
     background-color: #ffffff;
+    height: 200px;
 }
 
 .playlist-item img {
-    width: 15%;
-    height: 15%;
+    width: 40%;
+    height: 90%;
     border-radius: 18px;
     transition: transform 0.3s ease;
     display:flex;
