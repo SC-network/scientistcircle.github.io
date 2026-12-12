@@ -102,7 +102,7 @@ nav ul li a:hover::before {
 
 /* Hero Section Styling */
 .hero {
-    background-image: url(bg-science.jpg); /* Ganti dengan URL gambar Anda */
+    background-image: url(bg-science.webp); /* Ganti dengan URL gambar Anda */
     background-size: cover; /* Menutupi seluruh area dengan gambar latar */
     background-position: center; /* Gambar terpusat dengan benar */
     background-repeat: no-repeat; /* Menghindari pengulangan gambar */
